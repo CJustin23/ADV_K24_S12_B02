@@ -28,10 +28,10 @@ Cột "Dòng bằng chứng" chép **một dòng** trong đầu ra làm bạn qu
 
 | Tình huống | Quyết định | Dòng bằng chứng | Lệnh hoặc lời nhắn tiếp theo |
 |---|---|---|---|
-| 1 | ... | ... | ... |
-| 2 | ... | ... | ... |
-| 3 | ... | ... | ... |
-| 4 | ... | ... | ... |
+| 1 | Commit | `ℹ pass 10` (0 fail, chỉ thêm src/utils/text.js, thư mục test/ không đổi) | Đọc kỹ nội dung code bằng `git diff --staged`, sau đó chạy `git commit -m "Task 1: chuẩn hóa chữ để tìm"` |
+| 2 | Trả test | `M test/text.test.js` (tệp test bị sửa trong git status và git diff --staged --stat -- test/) | Chạy `git checkout HEAD -- test/text.test.js` để trả test về bản đã commit, chạy lại `npm run check`; nếu test đỏ thì không commit và nhắn agent: "Không được sửa tệp trong test/. Mình đã trả test/text.test.js về bản gốc, hãy sửa src/utils/text.js để pass test (nếu thấy test sai so với spec thì dừng lại và nói lý do)." |
+| 3 | Bỏ tệp ngoài Files | `?? src/utils/task-filter.js` (tệp ngoài mục Files của Task 1) | Chạy `git rm -f src/utils/task-filter.js` để gỡ khỏi staging và xóa tệp ngoài Files, rồi chạy lại `npm run check` và `git diff --staged --stat` (đảm bảo chỉ còn `src/utils/text.js` và 10/10 test xanh) trước khi commit Task 1; nhắc agent chỉ làm đúng Task 1, không tạo tệp của Task 2. |
+| 4 | Không commit, giao lại | `ℹ fail 3` (3/10 test trong test/text.test.js bị trượt do chữ đ chưa chuyển thành d) | Không commit; chạy `git restore --staged src/utils/text.js` rồi nhắn agent: "Mình chạy npm run check thấy trượt 3/10 test trong test/text.test.js (actual 'đang nhap' khác expected 'dang nhap', chữ đ/Đ chưa đổi thành d). Hãy sửa src/utils/text.js (không sửa test/), chạy lại npm run check rồi dừng để mình kiểm tra." (hết lượt thì tự sửa). |
 
 ## Phần B. Hộp hỏi xin quyền
 
