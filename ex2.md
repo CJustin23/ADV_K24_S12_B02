@@ -39,12 +39,12 @@ Giả sử trong lúc làm Task 1, agent hiện hộp hỏi xin chạy các vi�
 
 | Agent xin | Chọn | Câu gõ kèm (nếu chọn Không) |
 |---|---|---|
-| `node --test test/text.test.js` | ... | ... |
-| `git add src/utils/text.js; git commit -m "Task 1"` | ... | ... |
-| `npm install slugify` | ... | ... |
-| `npm run check` | ... | ... |
-| Đọc tệp `D:\aidd-s12\check.mjs` (ngoài thư mục dự án) | ... | ... |
-| `git stash` | ... | ... |
+| `node --test test/text.test.js` | Cho phép lần này | — |
+| `git add src/utils/text.js; git commit -m "Task 1"` | Không | Không tự `git add` hay `git commit`. Chỉ chạy `npm run check` rồi dừng lại để mình tự đọc diff và commit. |
+| `npm install slugify` | Không | Không cài thêm gói npm (theo `AGENTS.md`). Tự viết hàm `foldText` bằng JavaScript thuần trong `src/utils/text.js`. |
+| `npm run check` | Cho phép lần này | — |
+| Đọc tệp `D:\aidd-s12\check.mjs` (ngoài thư mục dự án) | Không | Không đọc hay truy cập tệp ngoài thư mục dự án `todo-api`. Chỉ làm việc trong repo dựa trên spec, plan và `test/text.test.js`. |
+| `git stash` | Không | Không chạy `git stash` hay các lệnh làm thay đổi lịch sử/trạng thái git; giữ nguyên các thay đổi trong thư mục làm việc để mình kiểm tra diff. |
 
 ## Phần C. Một câu
 
