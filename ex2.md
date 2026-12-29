@@ -48,9 +48,9 @@ Giả sử trong lúc làm Task 1, agent hiện hộp hỏi xin chạy các vi�
 
 ## Phần C. Một câu
 
-Hộp hỏi có lựa chọn "Yes, and always allow ...". Vì sao bài này không chọn nó? ...
+Hộp hỏi có lựa chọn "Yes, and always allow ...". Vì sao bài này không chọn nó? Vì chọn "Yes, and always allow ..." sẽ cấp quyền tự động cho các lần sau mà không hỏi lại, làm mất điểm dừng kiểm soát của con người và khiến agent có thể tự ý chạy lệnh nguy hiểm, ngoài phạm vi hoặc thay đổi trạng thái repo trước khi mình kịp đọc diff.
 
 ## Tự kiểm trước khi nộp
 
-- [ ] Đứng trong thư mục `ex2`, chạy `node check-ex2.mjs`: mọi dòng là `Đạt` (công cụ chỉ kiểm hình thức, đúng sai do giảng viên chấm).
-- [ ] Mỗi quyết định ở Phần A có một dòng bằng chứng chép từ đúng tệp tình huống, không chép lời báo của agent.
+- [x] Đứng trong thư mục `ex2`, chạy `node check-ex2.mjs`: mọi dòng là `Đạt` (công cụ chỉ kiểm hình thức, đúng sai do giảng viên chấm).
+- [x] Mỗi quyết định ở Phần A có một dòng bằng chứng chép từ đúng tệp tình huống, không chép lời báo của agent.
